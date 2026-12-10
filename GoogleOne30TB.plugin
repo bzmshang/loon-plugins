@@ -1,0 +1,8 @@
+#!name=Google One 30TB SKU 替换（Google One App）
+#!desc=把 one.google.com 订阅页里的 30TB AI Pro 源 SKU 换成 com.google.one.30tb.m（Google One App 内购商品，勿与 Google App 版同时开启）
+
+[Rewrite]
+^https:\/\/one\.google\.com\/(?:u\/\d+\/)?(?:ai|plans|subscribe|upsell|about\/plans)(?:[/?].*)?$ response-body-replace-regex (?<![A-Za-z0-9_.-])(?:g1\.ios|com\.google\.(?:one|gemini|GoogleMobile))\.30tb\.ai\.pro\.m(?![A-Za-z0-9_.-]) com.google.one.30tb.m
+
+[MITM]
+hostname = one.google.com
